@@ -17,7 +17,7 @@ st.markdown("""
 }
 
 .calc-display {
-    font-size: 36px;
+    font-size: 40px;
     text-align: right;
     padding: 20px;
     background-color: #1f2937;
@@ -26,18 +26,48 @@ st.markdown("""
     margin-bottom: 10px;
 }
 
-/* Make all buttons larger and text more prominent */
-.stButton button {
-    width: 100%;
-    height: 72px;
-    font-size: 26px;
-    font-weight: 700;
-    border-radius: 12px;
-    padding: 12px 16px;
-    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+/* Enforce larger buttons and clearer text. Use !important to override Streamlit defaults. */
+.stButton > button, .stButton button {
+    width: 100% !important;
+    min-height: 80px !important;
+    height: 80px !important;
+    min-width: 64px !important;
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    border-radius: 12px !important;
+    padding: 12px 16px !important;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
 }
+
+/* Inner div that Streamlit places inside buttons can add its own padding; reset it */
+.stButton > button > div, .stButton button > div {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Ensure text inside button is not transformed and remains bold/clear */
+.stButton > button span, .stButton button span {
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    color: inherit !important;
+}
+
+/* Add a bit more spacing between columns so buttons can breathe */
+.css-1lcbmhc { /* streamlit outer block spacing class (may vary) */
+    gap: 12px !important;
+}
+
+/* Fallback selectors for generated classes: make sure rounded pills are larger */
+button[kind], button[data-baseweb], .stButton > button {
+    min-height: 80px !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
