@@ -17,7 +17,7 @@ st.markdown("""
 }
 
 .calc-display {
-    font-size: 32px;
+    font-size: 36px;
     text-align: right;
     padding: 20px;
     background-color: #1f2937;
@@ -26,11 +26,17 @@ st.markdown("""
     margin-bottom: 10px;
 }
 
+/* Make all buttons larger and text more prominent */
 .stButton button {
     width: 100%;
-    height: 60px;
-    font-size: 22px;
+    height: 72px;
+    font-size: 26px;
+    font-weight: 700;
     border-radius: 12px;
+    padding: 12px 16px;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 </style>
 """, unsafe_allow_html=True)
