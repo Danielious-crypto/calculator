@@ -2,72 +2,249 @@ import streamlit as st
 import math
 
 st.set_page_config(
-    page_title="계산기",
+    page_title="Advanced Calculator",
     page_icon="🧮",
     layout="centered"
 )
 
-st.title("🧮 다기능 계산기")
-st.write("사칙연산, 모듈러 연산, 지수 연산, 로그 연산을 지원합니다.")
+# -------------------
+# CSS
+# -------------------
+st.markdown("""
+<style>
+.main {
+    background-color: #111827;
+}
 
-operation = st.selectbox(
-    "연산을 선택하세요.",
-    (
-        "덧셈",
-        "뺄셈",
-        "곱셈",
-        "나눗셈",
-        "모듈러(나머지)",
-        "지수",
-        "로그"
-    )
+.calc-display {
+    font-size: 32px;
+    text-align: right;
+    padding: 20px;
+    background-color: #1f2937;
+    color: white;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.stButton button {
+    width: 100%;
+    height: 60px;
+    font-size: 22px;
+    border-radius: 12px;
+}
+</style>
+""", unsafe_allow_html=True)
+
+# -------------------
+# Session State
+# -------------------
+if "expression" not in st.session_state:
+    st.session_state.expression = ""
+
+if "history" not in st.session_state:
+    st.session_state.history = []
+
+# -------------------
+# Display
+# -------------------
+st.title("🧮 Smart Calculator")
+
+st.markdown(
+    f"""
+    <div class="calc-display">
+    {st.session_state.expression or "0"}
+    </div>
+    """,
+    unsafe_allow_html=True
 )
 
-if operation == "로그":
-    number = st.number_input("진수", value=10.0)
-    base = st.number_input("밑", value=10.0)
+# -------------------
+# Functions
+# -------------------
+def add_to_expression(value):
+    st.session_state.expression += value
 
-    if st.button("계산"):
-        if number <= 0:
-            st.error("진수는 0보다 커야 합니다.")
-        elif base <= 0 or base == 1:
-            st.error("밑은 0보다 크고 1이 아니어야 합니다.")
-        else:
-            result = math.log(number, base)
-            st.success(f"결과 : {result}")
+def clear():
+    st.session_state.expression = ""
 
+def delete_last():
+    st.session_state.expression = st.session_state.expression[:-1]
+
+def calculate():
+    try:
+        expr = st.session_state.expression
+
+        expr = expr.replace("^", "**")
+
+        result = eval(
+            expr,
+            {
+                "__builtins__": None,
+                "log": math.log,
+                "sqrt": math.sqrt,
+                "sin": math.sin,
+                "cos": math.cos,
+                "tan": math.tan,
+                "pi": math.pi,
+                "e": math.e
+            }
+        )
+
+        st.session_state.history.append(
+            f"{st.session_state.expression} = {result}"
+        )
+
+        st.session_state.expression = str(result)
+
+    except:
+        st.session_state.expression = "Error"
+
+# -------------------
+# Row 1
+# -------------------
+c1, c2, c3, c4 = st.columns(4)
+
+with c1:
+    if st.button("AC"):
+        clear()
+
+with c2:
+    if st.button("DEL"):
+        delete_last()
+
+with c3:
+    if st.button("%"):
+        add_to_expression("%")
+
+with c4:
+    if st.button("/"):
+        add_to_expression("/")
+
+# -------------------
+# Row 2
+# -------------------
+c1, c2, c3, c4 = st.columns(4)
+
+with c1:
+    if st.button("7"):
+        add_to_expression("7")
+
+with c2:
+    if st.button("8"):
+        add_to_expression("8")
+
+with c3:
+    if st.button("9"):
+        add_to_expression("9")
+
+with c4:
+    if st.button("*"):
+        add_to_expression("*")
+
+# -------------------
+# Row 3
+# -------------------
+c1, c2, c3, c4 = st.columns(4)
+
+with c1:
+    if st.button("4"):
+        add_to_expression("4")
+
+with c2:
+    if st.button("5"):
+        add_to_expression("5")
+
+with c3:
+    if st.button("6"):
+        add_to_expression("6")
+
+with c4:
+    if st.button("-"):
+        add_to_expression("-")
+
+# -------------------
+# Row 4
+# -------------------
+c1, c2, c3, c4 = st.columns(4)
+
+with c1:
+    if st.button("1"):
+        add_to_expression("1")
+
+with c2:
+    if st.button("2"):
+        add_to_expression("2")
+
+with c3:
+    if st.button("3"):
+        add_to_expression("3")
+
+with c4:
+    if st.button("+"):
+        add_to_expression("+")
+
+# -------------------
+# Row 5
+# -------------------
+c1, c2, c3, c4 = st.columns(4)
+
+with c1:
+    if st.button("0"):
+        add_to_expression("0")
+
+with c2:
+    if st.button("."):
+        add_to_expression(".")
+
+with c3:
+    if st.button("^"):
+        add_to_expression("^")
+
+with c4:
+    if st.button("="):
+        calculate()
+
+# -------------------
+# Scientific Functions
+# -------------------
+st.markdown("### 과학 계산 기능")
+
+c1, c2, c3, c4 = st.columns(4)
+
+with c1:
+    if st.button("log("):
+        add_to_expression("log(")
+
+with c2:
+    if st.button("sqrt("):
+        add_to_expression("sqrt(")
+
+with c3:
+    if st.button("sin("):
+        add_to_expression("sin(")
+
+with c4:
+    if st.button("cos("):
+        add_to_expression("cos(")
+
+c1, c2 = st.columns(2)
+
+with c1:
+    if st.button("tan("):
+        add_to_expression("tan(")
+
+with c2:
+    if st.button(")"):
+        add_to_expression(")")
+
+# -------------------
+# History
+# -------------------
+st.markdown("---")
+st.subheader("📜 계산 기록")
+
+if st.session_state.history:
+    for item in reversed(st.session_state.history):
+        st.write(item)
 else:
-    num1 = st.number_input("첫 번째 숫자", value=0.0)
-    num2 = st.number_input("두 번째 숫자", value=0.0)
-
-    if st.button("계산"):
-
-        try:
-            if operation == "덧셈":
-                result = num1 + num2
-
-            elif operation == "뺄셈":
-                result = num1 - num2
-
-            elif operation == "곱셈":
-                result = num1 * num2
-
-            elif operation == "나눗셈":
-                if num2 == 0:
-                    st.error("0으로 나눌 수 없습니다.")
-                    st.stop()
-                result = num1 / num2
-
-            elif operation == "모듈러(나머지)":
-                if num2 == 0:
-                    st.error("0으로 나눌 수 없습니다.")
-                    st.stop()
-                result = num1 % num2
-
-            elif operation == "지수":
-                result = num1 ** num2
-
-            st.success(f"결과 : {result}")
-
-        except Exception as e:
-            st.error(f"오류 발생 : {e}")
+    st.write("아직 계산 기록이 없습니다.")
